@@ -8,20 +8,20 @@ class User:
     email: str
 
 
-test_user = User(
+valid_user = User(
     name="Artur",
-    phone='+79217392590',
-    email='arturoleynik@yandex.ru'
+    phone="+79217392590",
+    email="arturoleynik@yandex.ru"
 )
 
-test_user_with_invalid_name = User(
-    name='',
-    phone='+79217392590',
-    email='arturoleynik@yandex.ru'
+invalid_name_user = User(
+    name="",
+    phone="+79217392590",
+    email="arturoleynik@yandex.ru"
 )
 
-test_user_with_invalid_phone = User(
-    name='Artur',
-    phone='+7921',
-    email='arturoleynik@yandex.ru'
+invalid_phone_user = User(
+    name="Artur",
+    phone="+7921",
+    email="arturoleynik@yandex.ru"
 )

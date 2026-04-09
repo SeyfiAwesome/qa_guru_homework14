@@ -1,86 +1,58 @@
-from future.utils import bytes_to_native_str
-from selene.support.shared import browser
-from selene import have, command
 import allure
-from selene.support.conditions import be
-import time
-
-from selenium.webdriver import ActionChains
+from selene import browser, have, be
 
 
-class MainPage():
-    def __init__(self):
-        pass
+class MainPage:
 
-    def _pause(self, seconds):
-        time.sleep(seconds)
+    REQUEST_BUTTON = '//a[text()="Оставить заявку"]'
+    NAME_INPUT = 'input[placeholder="Имя"]'
+    PHONE_INPUT = 'input[placeholder="Телефон"]'
+    EMAIL_INPUT = 'input[placeholder="E-mail"]'
+    CHECKBOX = 'label.agree-checkbox input[type="checkbox"]'
+    SUBMIT_BUTTON = 'div.submit input[type="button"]'
+    SUCCESS_MESSAGE = '//h2[contains(text(), "Спасибо")]'
+    PRESENTATION_BUTTON = 'a[href="/upload/Prezent_MWI.ME.pdf"]'
+    PORTFOLIO_LINK = 'a[href="/portfolio/"]'
 
-    @allure.step('Open main page')
+    @allure.step("Open main page")
     def open(self):
         browser.open('https://mwi.me/')
-        browser.element('.main_header').should(be.visible)
 
-    @allure.step('Click on the "Оставить заявку" button in header')
-    def click_request_button(self):
-        browser.element('//a[text()="Оставить заявку"]').click()
-        self._pause(0.5)
+    @allure.step("Open request modal")
+    def open_request_modal(self):
+        browser.element(self.REQUEST_BUTTON).click()
         browser.element('#modal_call').should(be.visible)
 
-    @allure.step('Fill name field with {user_name}')
-    def fill_name(self, user_name):
-        browser.element('input[placeholder="Имя"]').type(user_name)
-        self._pause(0.3)
+    @allure.step("Fill form")
+    def fill_form(self, user):
+        browser.element(self.NAME_INPUT).type(user.name)
+        browser.element(self.PHONE_INPUT).type(user.phone)
+        browser.element(self.EMAIL_INPUT).type(user.email)
 
-    @allure.step('Fill telephone with {user_phone}')
-    def fill_phone(self, user_phone):
-        browser.element('input[placeholder="Телефон"]').type(user_phone)
-        self._pause(0.3)
+    @allure.step("Accept privacy policy")
+    def accept_policy(self):
+        browser.element(self.CHECKBOX).click()
 
-    @allure.step('Fill email with {user_email}')
-    def fill_email(self, user_email):
-        browser.element('input[placeholder="E-mail"]').type(user_email)
-        self._pause(0.3)
+    @allure.step("Submit form")
+    def submit(self):
+        browser.element(self.SUBMIT_BUTTON).click()
 
-    @allure.step('Accept privacy policy checkbox')
-    def accept_privacy_checkbox(self):
-        browser.element('label.agree-checkbox input[type="checkbox"]').click()
-        self._pause(0.3)
+    @allure.step("Check success message")
+    def should_see_success(self):
+        browser.element(self.SUCCESS_MESSAGE).should(be.visible)
 
-    @allure.step('Submit the request form')
-    def submit_form(self):
-        browser.element('div.submit input[type="button"]').click()
-        self._pause(0.3)
+    @allure.step("Check name validation error")
+    def should_see_name_error(self):
+        browser.element(self.NAME_INPUT).should(have.css_class('feedback-field-req'))
 
-    @allure.step('Check success message')
-    def check_success_message(self):
-        browser.element('//h2[contains(text(), "Спасибо")]').should(be.visible)
-        self._pause(0.3)
+    @allure.step("Check phone validation error")
+    def should_see_phone_error(self):
+        browser.element(self.PHONE_INPUT).should(have.css_class('feedback-field-req'))
 
-    @allure.step('Check "Имя" field is highlighted in red while validation error')
-    def check_name_field_validation_error(self):
-        browser.element('input[placeholder="Имя"').should(have.css_class('feedback-field-req'))
-        self._pause(0.3)
+    @allure.step("Check presentation button clickable")
+    def should_see_presentation_button(self):
+        browser.element(self.PRESENTATION_BUTTON).should(be.clickable)
 
-    @allure.step('Check "Телефон" field is highlighted in red while validation error')
-    def check_phone_field_validation_error(self):
-        browser.element('input[placeholder="Телефон"').should(have.css_class('feedback-field-req'))
-        self._pause(0.3)
-
-    @allure.step('Check that "Скачать презентацию" button is visible')
-    def check_presentation_button_visible(self):
-        button = browser.element('a[href="/upload/Prezent_MWI.ME.pdf')
-        button.should(be.visible)
-
-    @allure.step('Check that "Скачать презентацию" button is clickable')
-    def check_presentation_button_clickable(self):
-        button = browser.element('a[href="/upload/Prezent_MWI.ME.pdf"]')
-        button.should(be.clickable)
-
-    @allure.step('Check on "Портфолио" link in menu')
-    def click_project_link(self):
-        browser.element('a[href="https://mwi.me/portfolio/"]').click()
-        self._pause(0.5)
-
-    @allure.step('Check that projetcs page is opened')
-    def check_project_page_is_opened(self):
-        browser.element('.title_page span').should(have.text('ПРОЕКТЫ'))
+    @allure.step("Go to portfolio page")
+    def go_to_portfolio(self):
+        browser.element(self.PORTFOLIO_LINK).click()

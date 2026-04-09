@@ -9,27 +9,27 @@ from utils import attaches
 
 @pytest.fixture(scope="function", autouse=True)
 def browser_management():
-
     options = Options()
-    options.add_argument("--disable-infobars")
-    options.add_argument("--disable-notifications")
     options.add_argument("--window-size=1920,1080")
 
-    if os.getenv("REMOTE"):
+    base_url = os.getenv("BASE_URL", "https://mwi.me/")
+    remote_url = os.getenv("REMOTE_URL")
+
+    if remote_url:
         options.set_capability("browserName", "chrome")
         options.set_capability("browserVersion", "128.0")
         options.set_capability(
             "selenoid:options",
             {
-                "enableVNC": True
+                "enableVNC": True,
+                "enableVideo": True
             }
         )
 
         driver = webdriver.Remote(
-            command_executor="https://user1:1234@selenoid.autotests.cloud/wd/hub",
+            command_executor=remote_url,
             options=options
         )
-
     else:
         options.add_argument("--headless=new")
         options.add_argument("--no-sandbox")
@@ -38,7 +38,7 @@ def browser_management():
         driver = webdriver.Chrome(options=options)
 
     browser.config.driver = driver
-    browser.config.base_url = "https://mwi.me/"
+    browser.config.base_url = base_url
     browser.config.timeout = 10
 
     yield

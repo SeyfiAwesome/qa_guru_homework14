@@ -1,7 +1,11 @@
 # Проект по автоматизации тестирования для компании [MWI](https://mwi.me/)
+
 > MWI — полносервисное digital-агентство с собственным отделом разработки
+
 ## **Содержание:**
+
 ____
+
 * <a href="#tools">Технологии и инструменты</a>
 * <a href="#cases">Примеры автоматизированных тест-кейсов</a>
 * <a href="#jenkins">Сборка в Jenkins</a>
@@ -11,8 +15,10 @@ ____
 * <a href="#jira">Интеграция с Jira</a>
 * <a href="#telegram">Уведомление в Telegram при помощи бота</a>
 * <a href="#video">Примеры видео выполнения тестов на Selenoid</a>
+
 ----
 <a id="tools"></a>
+
 ## <a name="Технологии и инструменты">**Технологии и инструменты:**</a>
 
 <p align="center">  
@@ -27,23 +33,26 @@ ____
 </p>
 
 <a id="cases"></a>
-## <a name="Примеры автоматизированных тест-кейсов">**Примеры автоматизированных тест-кейсов:**</a>
-____
--  *Проверка успешной отправки заявки через попап*
--  *Клик по пункту меню "Портфолио" открывает страницу с проектами*
--  *Проверка отображения, кликабельности кнопки "Скачать презентацию*
--  *Проверка возможности отправки заявки с некорректным номером телефона*
--  *Отправка заявки c пустым значением поля "ИМЯ"'*
 
+## <a name="Примеры автоматизированных тест-кейсов">**Примеры автоматизированных тест-кейсов:**</a>
+
+____
+
+- *Проверка успешной отправки заявки через попап*
+- *Клик по пункту меню "Портфолио" открывает страницу с проектами*
+- *Проверка отображения, кликабельности кнопки "Скачать презентацию*
+- *Проверка возможности отправки заявки с некорректным номером телефона*
+- *Отправка заявки c пустым значением поля "ИМЯ"'*
 
 ____
 <a id="jenkins"></a>
+
 ## <img alt="Jenkins" height="25" src="images/logo/jenkins-original.svg" width="25"/></a><a name="Сборка"></a>Сборка в [Jenkins](https://jenkins.autotests.cloud/job/Kod3ik_qa_guru_x5/)</a>
+
 ____
 <p align="center">  
 <a href="https://jenkins.autotests.cloud/job/Kod3ik_qa_guru_x5/"><img src="images/screen/JenkinsScreen.png" alt="Jenkins" width="950"/></a>  
 </p>
-
 
 ### **Параметры сборки в Jenkins:**
 
@@ -54,14 +63,18 @@ ____
 - *remoteUrl (логин, пароль и адрес удаленного сервера Selenoid)*
 
 <a id="console"></a>
+
 ## Команды для запуска из терминала
+
 ___
 ***Локальный запуск:***
+
 ```bash  
 pytest tests/
 ```
 
 ***Удалённый запуск через Jenkins:***
+
 ```bash  
 pytest tests/ \
   --browser=${browser} \
@@ -70,9 +83,12 @@ pytest tests/ \
   --base-url=${baseUrl} \
   --remote-url=${remoteUrl}
 ```
+
 ___
 <a id="allure"></a>
+
 ## <img alt="Allure" height="25" src="images/logo/Allure.png" width="25"/></a> <a name="Allure"></a>Allure [отчет](https://jenkins.autotests.cloud/view/python_students/job/python_test_ismailov_hw14/16/allure/)</a>
+
 ___
 
 ### *Основная страница отчёта*
@@ -82,6 +98,7 @@ ___
 </p>
 
 ___
+
 ### *Тест-кейсы*
 
 <p align="center">  
@@ -89,14 +106,19 @@ ___
 </p>
 
 ___
+
 ### *Графики*
+
   <p align="center">  
 <img title="Allure Graphics" src="images/screen/AllureGraphs.png" width="850">
 
 ___
 <a id="allure-testops"></a>
+
 ## <img alt="Allure" height="25" src="images/logo/AllureTestOps.png" width="25"/></a>Интеграция с <a target="_blank" href="https://allure.autotests.cloud/project/5153/dashboards">Allure TestOps</a>
+
 ____
+
 ### *Allure TestOps Dashboard*
 
 <p align="center">  
@@ -111,7 +133,9 @@ ____
 
 ___
 <a id="jira"></a>
+
 ## <img alt="Allure" height="25" src="images/logo/jira-original-wordmark.svg" width="25"/></a> Интеграция с <a target="_blank" href="https://jira.autotests.cloud/browse/HOMEWORK-1591">Jira</a>
+
 ____
 <p align="center">  
 <img title="Jira" src="images/screen/JiraScreen.png" width="850">  
@@ -119,7 +143,9 @@ ____
 
 ____
 <a id="telegram"></a>
+
 ## <img alt="Allure" height="25" src="images/logo/telegram-svgrepo-com.svg" width="25"/></a> Уведомление в Telegram
+
 ____
 <p align="center">  
 <img title="Allure Overview Dashboard" src="images/screen/telegram_notification.png" width="550">  
